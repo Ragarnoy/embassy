@@ -280,7 +280,7 @@ impl<'d> embedded_io_async::ReadReady for RingBufferedUartRx<'d> {
 /// would resend old bytes whenever it caught up with the writer. See [`crate::dma_ring_tx`] for
 /// how runs are started and why the pool can be any length.
 ///
-/// The DMA channel must be bound to [`TxInterruptHandler`](crate::dma_ring_tx::TxInterruptHandler),
+/// The DMA channel must be bound to [`TxInterruptHandler`](super::TxInterruptHandler),
 /// not to [`dma::InterruptHandler`].
 pub struct RingBufferedUartTx<'d> {
     info: &'static Info,
@@ -414,7 +414,7 @@ impl<'d> embedded_io_async::Write for RingBufferedUartTx<'d> {
 ///
 /// Three DMA channels are needed: a data and a control channel for receive, and one for
 /// transmit. The transmit channel must be bound to
-/// [`TxInterruptHandler`](crate::dma_ring_tx::TxInterruptHandler).
+/// [`TxInterruptHandler`](super::TxInterruptHandler).
 pub struct RingBufferedUart<'d> {
     tx: RingBufferedUartTx<'d>,
     rx: RingBufferedUartRx<'d>,

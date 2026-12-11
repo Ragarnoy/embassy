@@ -24,6 +24,8 @@ pub use buffered::{BufferedInterruptHandler, BufferedUart, BufferedUartRx, Buffe
 mod ring_buffered;
 pub use ring_buffered::{RingBufferedUart, RingBufferedUartRx, RingBufferedUartTx};
 
+pub use crate::dma_ring_tx::TxInterruptHandler;
+
 /// Word length.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]

@@ -12,9 +12,8 @@
 use defmt::*;
 use defmt_rtt as _;
 use embassy_executor::Spawner;
-use embassy_rp::dma_ring_tx::TxInterruptHandler;
 use embassy_rp::peripherals::{DMA_CH0, DMA_CH2, UART0};
-use embassy_rp::uart::{Config, InterruptHandler, RingBufferedUart, RingBufferedUartRx};
+use embassy_rp::uart::{Config, InterruptHandler, RingBufferedUart, RingBufferedUartRx, TxInterruptHandler};
 use embassy_rp::{bind_interrupts, dma};
 use embassy_time::Timer;
 use embedded_io_async::{Read, Write};
